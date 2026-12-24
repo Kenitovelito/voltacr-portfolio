@@ -1,0 +1,8 @@
+privado/
+data/csv/
+*.pbix.bak
+__pycache__/
+.ipynb_checkpoints/
+.env
+.DS_Store
+CLAUDE.md

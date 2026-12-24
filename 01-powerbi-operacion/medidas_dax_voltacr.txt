@@ -1,0 +1,95 @@
+// =====================================================================
+// VoltaCR · Medidas DAX para la pieza 1 (dashboard de operación)
+// Crea una tabla vacía llamada _Medidas (Inicio > Escribir datos) y pega
+// cada medida con Nueva medida. Formato sugerido entre corchetes.
+// =====================================================================
+
+// ---------- Ventas y energía ----------
+Ingresos = SUM ( sesiones_carga[monto_crc] )                       // [₡ #,0]
+kWh entregados = SUM ( sesiones_carga[kwh] )                       // [#,0]
+Sesiones = COUNTROWS ( sesiones_carga )                            // [#,0]
+Ticket promedio = DIVIDE ( [Ingresos], [Sesiones] )                // [₡ #,0]
+Usuarios activos = DISTINCTCOUNT ( sesiones_carga[usuario_id] )    // [#,0]
+ARPU = DIVIDE ( [Ingresos], [Usuarios activos] )                   // [₡ #,0]
+Primeras cargas =
+    CALCULATE ( [Sesiones], sesiones_carga[es_primera_carga] = TRUE () )
+
+// ---------- Margen ----------
+Costo energía = SUM ( sesiones_carga[costo_energia_crc] )          // [₡ #,0]
+Margen bruto = [Ingresos] - [Costo energía]                        // [₡ #,0]
+Margen % = DIVIDE ( [Margen bruto], [Ingresos] )                   // [0.0 %]
+
+// ---------- Tendencia (requiere calendario marcado como tabla de fechas) ----------
+Ingresos mes anterior =
+    CALCULATE ( [Ingresos], DATEADD ( calendario[fecha], -1, MONTH ) )
+Crecimiento MoM % =
+    DIVIDE ( [Ingresos] - [Ingresos mes anterior], [Ingresos mes anterior] )
+Ingresos acumulados año =
+    TOTALYTD ( [Ingresos], calendario[fecha] )
+
+// ---------- Utilización de cargadores ----------
+Horas de carga = SUM ( sesiones_carga[duracion_min] ) / 60         // [#,0]
+Horas disponibles =
+    SUMX (
+        VALUES ( calendario[fecha] ),
+        VAR d = calendario[fecha]
+        RETURN
+            24 * CALCULATE (
+                COUNTROWS ( cargadores ),
+                FILTER ( estaciones, estaciones[fecha_apertura] <= d )
+            )
+    )
+Utilización % = DIVIDE ( [Horas de carga], [Horas disponibles] )   // [0.0 %]
+
+// ---------- Suscripciones (la tabla no se relaciona con calendario) ----------
+Suscriptores activos =
+    VAR fin = MAX ( calendario[fecha] )
+    RETURN
+        COUNTROWS (
+            FILTER (
+                suscripciones,
+                suscripciones[fecha_inicio] <= fin
+                    && ( ISBLANK ( suscripciones[fecha_fin] ) || suscripciones[fecha_fin] > fin )
+            )
+        )
+MRR =
+    VAR fin = MAX ( calendario[fecha] )
+    RETURN
+        SUMX (
+            FILTER (
+                suscripciones,
+                suscripciones[fecha_inicio] <= fin
+                    && ( ISBLANK ( suscripciones[fecha_fin] ) || suscripciones[fecha_fin] > fin )
+            ),
+            suscripciones[mensualidad_crc]
+        )                                                          // [₡ #,0]
+Cancelaciones =
+    VAR ini = MIN ( calendario[fecha] )
+    VAR fin = MAX ( calendario[fecha] )
+    RETURN
+        COUNTROWS (
+            FILTER (
+                suscripciones,
+                NOT ISBLANK ( suscripciones[fecha_fin] )
+                    && suscripciones[fecha_fin] >= ini
+                    && suscripciones[fecha_fin] <= fin
+            )
+        )
+Activas al inicio =
+    VAR ini = MIN ( calendario[fecha] )
+    RETURN
+        COUNTROWS (
+            FILTER (
+                suscripciones,
+                suscripciones[fecha_inicio] < ini
+                    && ( ISBLANK ( suscripciones[fecha_fin] ) || suscripciones[fecha_fin] >= ini )
+            )
+        )
+Churn % = DIVIDE ( [Cancelaciones], [Activas al inicio] )          // [0.0 %] úsala por mes
+
+// ---------- Mantenimiento ----------
+Fallas = COUNTROWS ( tickets_mantenimiento )                       // [#,0]
+Horas fuera de servicio = SUM ( tickets_mantenimiento[horas_fuera_servicio] )
+MTTR horas = AVERAGE ( tickets_mantenimiento[horas_fuera_servicio] ) // [0.0]
+Costo reparaciones = SUM ( tickets_mantenimiento[costo_reparacion_crc] )
+Fallas por cargador = DIVIDE ( [Fallas], DISTINCTCOUNT ( cargadores[cargador_id] ) )
