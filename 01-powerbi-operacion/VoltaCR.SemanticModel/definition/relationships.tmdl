@@ -1,0 +1,32 @@
+relationship sesiones_cargadores
+	fromColumn: sesiones_carga.cargador_id
+	toColumn: cargadores.cargador_id
+
+relationship sesiones_calendario
+	fromColumn: sesiones_carga.fecha
+	toColumn: calendario.fecha
+
+relationship sesiones_usuarios
+	fromColumn: sesiones_carga.usuario_id
+	toColumn: usuarios.usuario_id
+
+relationship tickets_cargadores
+	fromColumn: tickets_mantenimiento.cargador_id
+	toColumn: cargadores.cargador_id
+
+relationship tickets_calendario
+	fromColumn: tickets_mantenimiento.fecha
+	toColumn: calendario.fecha
+
+relationship cargadores_estaciones
+	fromColumn: cargadores.estacion_id
+	toColumn: estaciones.estacion_id
+
+relationship estaciones_cantones
+	fromColumn: estaciones.canton
+	toColumn: cantones.canton
+
+relationship suscripciones_usuarios
+	fromColumn: suscripciones.usuario_id
+	toColumn: usuarios.usuario_id
+

@@ -1,0 +1,119 @@
+table sesiones_carga
+	lineageTag: ae5de589-b247-450b-8752-3624abbf2fa9
+
+	column sesion_id
+		dataType: string
+		lineageTag: d55016a9-38fd-469d-9fa3-e0d2d1e766b4
+		summarizeBy: none
+		sourceColumn: sesion_id
+
+	column cargador_id
+		dataType: string
+		lineageTag: 8e2ff56b-7676-4397-9521-99990682154b
+		summarizeBy: none
+		sourceColumn: cargador_id
+
+	column estacion_id
+		dataType: string
+		lineageTag: b01d2915-78a5-4eba-a7bf-91600a770395
+		summarizeBy: none
+		sourceColumn: estacion_id
+
+	column usuario_id
+		dataType: string
+		lineageTag: 671b39d2-9c9c-4179-b6d8-fd05bcef749d
+		summarizeBy: none
+		sourceColumn: usuario_id
+
+	column inicio
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 56a3933d-532c-471c-b8b6-13a11db22041
+		summarizeBy: none
+		sourceColumn: inicio
+
+	column fin
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d019cc74-9d56-4c57-8a38-8c78830bd7a3
+		summarizeBy: none
+		sourceColumn: fin
+
+	column duracion_min
+		dataType: double
+		lineageTag: b5cc9851-f1a7-45f4-801e-33de75702efb
+		summarizeBy: sum
+		sourceColumn: duracion_min
+
+	column kwh
+		dataType: double
+		lineageTag: a636a920-73a7-42b6-ac71-c6fb659f6b46
+		summarizeBy: sum
+		sourceColumn: kwh
+
+	column precio_crc_kwh
+		dataType: int64
+		lineageTag: c8756643-2909-4b2f-8d7f-751460c7127e
+		summarizeBy: none
+		sourceColumn: precio_crc_kwh
+
+	column plan_vigente
+		dataType: string
+		lineageTag: e63996cd-c63a-4615-975d-1ad999900dd6
+		summarizeBy: none
+		sourceColumn: plan_vigente
+
+	column monto_crc
+		dataType: int64
+		lineageTag: 1ac69930-4f95-4350-9cfc-6d60b3673831
+		summarizeBy: sum
+		sourceColumn: monto_crc
+
+	column metodo_pago
+		dataType: string
+		lineageTag: 5f7c47ba-bb2a-4db3-8163-040cc754dff6
+		summarizeBy: none
+		sourceColumn: metodo_pago
+
+	column es_primera_carga
+		dataType: boolean
+		lineageTag: f6caaf3b-e8ea-4e8c-b38c-88e2d39d152e
+		summarizeBy: none
+		sourceColumn: es_primera_carga
+
+	column franja_tarifaria
+		dataType: string
+		lineageTag: dd52e55b-7977-4d43-bd17-8f7220da9b47
+		summarizeBy: none
+		sourceColumn: franja_tarifaria
+
+	column costo_energia_crc
+		dataType: double
+		lineageTag: a29c8c65-2e70-451f-85fc-b9b13a85d85d
+		summarizeBy: sum
+		sourceColumn: costo_energia_crc
+
+	column fecha
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: e2b90233-ecb4-4b9f-b806-4b175a6c2346
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Hora = HOUR ( sesiones_carga[inicio] )
+		formatString: 0
+		lineageTag: 3b1f0c52-7d0e-4a57-9a43-5f6f2c8e1d90
+		summarizeBy: none
+
+	partition sesiones_carga = m
+		mode: import
+		source =
+				let
+				    Origen = Parquet.Document(File.Contents(RutaDatos & "sesiones_carga.parquet")),
+				    Tipos = Table.TransformColumnTypes(Origen, {{"sesion_id", type text}, {"cargador_id", type text}, {"estacion_id", type text}, {"usuario_id", type text}, {"inicio", type datetime}, {"fin", type datetime}, {"duracion_min", type number}, {"kwh", type number}, {"precio_crc_kwh", Int64.Type}, {"plan_vigente", type text}, {"monto_crc", Int64.Type}, {"metodo_pago", type text}, {"es_primera_carga", type logical}, {"franja_tarifaria", type text}, {"costo_energia_crc", type number}}),
+				    AgregaFecha = Table.AddColumn(Tipos, "fecha", each DateTime.Date([inicio]), type date)
+				in
+				    AgregaFecha
+

@@ -1,0 +1,60 @@
+table suscripciones
+	lineageTag: bb3eb6fe-d9fd-470a-bf95-a5b49b8d0838
+
+	column suscripcion_id
+		dataType: string
+		lineageTag: 693ab497-bf5d-410a-85ff-3ca85f4786f2
+		summarizeBy: none
+		sourceColumn: suscripcion_id
+
+	column usuario_id
+		dataType: string
+		lineageTag: b18164cd-52cb-4bfd-9596-ca85da9ef7be
+		summarizeBy: none
+		sourceColumn: usuario_id
+
+	column plan
+		dataType: string
+		lineageTag: fa0bdbe7-f91e-440c-a8ef-6e582c577a42
+		summarizeBy: none
+		sourceColumn: plan
+
+	column fecha_inicio
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 3325656b-033f-45f2-a438-84cb288bb652
+		summarizeBy: none
+		sourceColumn: fecha_inicio
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column fecha_fin
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 05c56b4e-7c3a-431e-9494-10572a05a81b
+		summarizeBy: none
+		sourceColumn: fecha_fin
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column estado
+		dataType: string
+		lineageTag: d768587e-da96-4901-89e8-5ecfedd165bd
+		summarizeBy: none
+		sourceColumn: estado
+
+	column mensualidad_crc
+		dataType: int64
+		lineageTag: 2194a518-7d19-44f1-b595-2faa7b297f24
+		summarizeBy: sum
+		sourceColumn: mensualidad_crc
+
+	partition suscripciones = m
+		mode: import
+		source =
+				let
+				    Origen = Parquet.Document(File.Contents(RutaDatos & "suscripciones.parquet")),
+				    Tipos = Table.TransformColumnTypes(Origen, {{"suscripcion_id", type text}, {"usuario_id", type text}, {"plan", type text}, {"fecha_inicio", type date}, {"fecha_fin", type date}, {"estado", type text}, {"mensualidad_crc", Int64.Type}})
+				in
+				    Tipos
+

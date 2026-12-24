@@ -1,0 +1,71 @@
+table estaciones
+	lineageTag: 6c2e26c7-9751-4066-83e9-66fa01e57e2a
+
+	column estacion_id
+		dataType: string
+		lineageTag: 82cdeffd-bb4d-4429-b260-7da136c506b3
+		summarizeBy: none
+		sourceColumn: estacion_id
+
+	column nombre
+		dataType: string
+		lineageTag: 05194249-0d38-4517-a9cc-bf808c746f2a
+		summarizeBy: none
+		sourceColumn: nombre
+
+	column tipo
+		dataType: string
+		lineageTag: 3d8c8f46-5479-4fce-a516-4fb00d8ee0b0
+		summarizeBy: none
+		sourceColumn: tipo
+
+	column canton
+		dataType: string
+		lineageTag: b16912c4-a69d-4204-9a87-23450dba1b12
+		summarizeBy: none
+		sourceColumn: canton
+
+	column provincia
+		dataType: string
+		lineageTag: 1a5db591-ba09-487b-b69f-3456dcae7c6a
+		summarizeBy: none
+		sourceColumn: provincia
+
+	column zona
+		dataType: string
+		lineageTag: 3f33c778-003d-4b1d-980c-51d3a25b67a5
+		summarizeBy: none
+		sourceColumn: zona
+
+	column lat
+		dataType: double
+		lineageTag: 2f8197cc-60ab-4bf2-ba4f-22aaf1f24c2a
+		dataCategory: Latitude
+		summarizeBy: none
+		sourceColumn: lat
+
+	column lon
+		dataType: double
+		lineageTag: 66680913-abae-4933-821e-be91c9584089
+		dataCategory: Longitude
+		summarizeBy: none
+		sourceColumn: lon
+
+	column fecha_apertura
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 449adf7b-3e2f-439b-a932-052510faa4f1
+		summarizeBy: none
+		sourceColumn: fecha_apertura
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition estaciones = m
+		mode: import
+		source =
+				let
+				    Origen = Parquet.Document(File.Contents(RutaDatos & "estaciones.parquet")),
+				    Tipos = Table.TransformColumnTypes(Origen, {{"estacion_id", type text}, {"nombre", type text}, {"tipo", type text}, {"canton", type text}, {"provincia", type text}, {"zona", type text}, {"lat", type number}, {"lon", type number}, {"fecha_apertura", type date}})
+				in
+				    Tipos
+

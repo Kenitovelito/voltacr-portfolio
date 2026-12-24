@@ -1,0 +1,170 @@
+table _Medidas
+	lineageTag: a6696e7f-fc9e-47bb-ab2f-2ae68f3eedb6
+
+	measure Ingresos = SUM ( sesiones_carga[monto_crc] )
+		formatString: "₡ "#,0
+		lineageTag: 4f2d9e46-60fe-4260-b285-eaebdb8d7770
+
+	measure 'kWh entregados' = SUM ( sesiones_carga[kwh] )
+		formatString: #,0
+		lineageTag: d64c8821-da8b-4a0f-8db9-ac14c4788ce0
+
+	measure Sesiones = COUNTROWS ( sesiones_carga )
+		formatString: #,0
+		lineageTag: df2c067d-ea8f-4a55-bc30-ed252fe6be12
+
+	measure 'Ticket promedio' = DIVIDE ( [Ingresos], [Sesiones] )
+		formatString: "₡ "#,0
+		lineageTag: 21eaf2db-0db1-47cb-8ada-0550d1b9a236
+
+	measure 'Usuarios activos' = DISTINCTCOUNT ( sesiones_carga[usuario_id] )
+		formatString: #,0
+		lineageTag: e038fa1a-a819-4297-a959-c5c7e699f6fe
+
+	measure ARPU = DIVIDE ( [Ingresos], [Usuarios activos] )
+		formatString: "₡ "#,0
+		lineageTag: 5b434575-4ec1-4382-b90a-f6a11ab3d3d7
+
+	measure 'Primeras cargas' = CALCULATE ( [Sesiones], sesiones_carga[es_primera_carga] = TRUE () )
+		formatString: #,0
+		lineageTag: 14a01648-c999-43e6-ab61-86080d9c0708
+
+	measure 'Costo energía' = SUM ( sesiones_carga[costo_energia_crc] )
+		formatString: "₡ "#,0
+		lineageTag: 30ef3f99-32cc-4c4a-bb91-faaedf1b0550
+
+	measure 'Margen bruto' = [Ingresos] - [Costo energía]
+		formatString: "₡ "#,0
+		lineageTag: 275dfdd6-1ca4-41e0-b902-7b1d0b0f66a5
+
+	measure 'Margen %' = DIVIDE ( [Margen bruto], [Ingresos] )
+		formatString: 0.0 %
+		lineageTag: fd392783-fd6a-406e-9e99-722921113f5c
+
+	measure 'Ingresos mes anterior' = CALCULATE ( [Ingresos], DATEADD ( calendario[fecha], -1, MONTH ) )
+		formatString: "₡ "#,0
+		lineageTag: f43c48b1-ff38-4708-8624-8ee80a448e6a
+
+	measure 'Crecimiento MoM %' = DIVIDE ( [Ingresos] - [Ingresos mes anterior], [Ingresos mes anterior] )
+		formatString: 0.0 %
+		lineageTag: ddce7130-1ad4-42ea-807a-407d8d8b25da
+
+	measure 'Ingresos acumulados año' = TOTALYTD ( [Ingresos], calendario[fecha] )
+		formatString: "₡ "#,0
+		lineageTag: 3e7968bd-f421-4c0e-bafa-ffd268a856fb
+
+	measure 'Horas de carga' = SUM ( sesiones_carga[duracion_min] ) / 60
+		formatString: #,0
+		lineageTag: a2aca100-3640-4f4f-ac79-3336a800ffc3
+
+	measure 'Horas disponibles' =
+			SUMX (
+			    VALUES ( calendario[fecha] ),
+			    VAR d = calendario[fecha]
+			    RETURN
+			        24 * CALCULATE (
+			            COUNTROWS ( cargadores ),
+			            FILTER ( estaciones, estaciones[fecha_apertura] <= d )
+			        )
+			)
+		formatString: #,0
+		lineageTag: 19523d82-bf19-4377-9172-615827673330
+
+	measure 'Utilización %' = DIVIDE ( [Horas de carga], [Horas disponibles] )
+		formatString: 0.0 %
+		lineageTag: 53039887-1ac5-47f8-984a-16f1ca29bae3
+
+	measure 'Suscriptores activos' =
+			VAR fin = MAX ( calendario[fecha] )
+			RETURN
+			    COUNTROWS (
+			        FILTER (
+			            suscripciones,
+			            suscripciones[fecha_inicio] <= fin
+			                && ( ISBLANK ( suscripciones[fecha_fin] ) || suscripciones[fecha_fin] > fin )
+			        )
+			    )
+		formatString: #,0
+		lineageTag: 2b576436-d09e-46f3-823b-54cd3802df36
+
+	measure MRR =
+			VAR fin = MAX ( calendario[fecha] )
+			RETURN
+			    SUMX (
+			        FILTER (
+			            suscripciones,
+			            suscripciones[fecha_inicio] <= fin
+			                && ( ISBLANK ( suscripciones[fecha_fin] ) || suscripciones[fecha_fin] > fin )
+			        ),
+			        suscripciones[mensualidad_crc]
+			    )
+		formatString: "₡ "#,0
+		lineageTag: ba867066-1ff4-4edc-afc6-8dc8a7623e13
+
+	measure Cancelaciones =
+			VAR ini = MIN ( calendario[fecha] )
+			VAR fin = MAX ( calendario[fecha] )
+			RETURN
+			    COUNTROWS (
+			        FILTER (
+			            suscripciones,
+			            NOT ISBLANK ( suscripciones[fecha_fin] )
+			                && suscripciones[fecha_fin] >= ini
+			                && suscripciones[fecha_fin] <= fin
+			        )
+			    )
+		formatString: #,0
+		lineageTag: 2aeb062f-4c7e-4cf3-bd63-4e1d98ecb724
+
+	measure 'Activas al inicio' =
+			VAR ini = MIN ( calendario[fecha] )
+			RETURN
+			    COUNTROWS (
+			        FILTER (
+			            suscripciones,
+			            suscripciones[fecha_inicio] < ini
+			                && ( ISBLANK ( suscripciones[fecha_fin] ) || suscripciones[fecha_fin] >= ini )
+			        )
+			    )
+		formatString: #,0
+		lineageTag: e9864611-1a24-4e0a-8d20-6e583520c40c
+
+	measure 'Churn %' = DIVIDE ( [Cancelaciones], [Activas al inicio] )
+		formatString: 0.0 %
+		lineageTag: 2dece509-d753-4551-b5a1-76ceb5d68d9d
+
+	measure Fallas = COUNTROWS ( tickets_mantenimiento )
+		formatString: #,0
+		lineageTag: a5a58560-a324-47d2-b18c-28f4a7cdbc0b
+
+	measure 'Horas fuera de servicio' = SUM ( tickets_mantenimiento[horas_fuera_servicio] )
+		formatString: #,0
+		lineageTag: dcd8194b-e18a-4c7a-8f00-1d805463a776
+
+	measure 'MTTR horas' = AVERAGE ( tickets_mantenimiento[horas_fuera_servicio] )
+		formatString: 0.0
+		lineageTag: b2af87f0-a627-4ad8-b7c6-2fcdb09cda67
+
+	measure 'Costo reparaciones' = SUM ( tickets_mantenimiento[costo_reparacion_crc] )
+		formatString: "₡ "#,0
+		lineageTag: 71658331-5237-4672-b2fe-fcb6f7d120ee
+
+	measure 'Fallas por cargador' = DIVIDE ( [Fallas], DISTINCTCOUNT ( cargadores[cargador_id] ) )
+		formatString: 0.00
+		lineageTag: 1ec6c48a-2f12-4719-9750-4e9a91597d1e
+
+	column Columna
+		dataType: string
+		isHidden
+		lineageTag: 8dd9e55c-1759-4ca9-af39-0b9b067243a3
+		summarizeBy: none
+		sourceColumn: Columna
+
+	partition _Medidas = m
+		mode: import
+		source =
+				let
+				    Origen = #table(type table [Columna = text], {})
+				in
+				    Origen
+

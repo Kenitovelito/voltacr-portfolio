@@ -1,0 +1,84 @@
+table tickets_mantenimiento
+	lineageTag: 5abe4ef6-cd37-41c5-a510-ddbf5951db98
+
+	column ticket_id
+		dataType: string
+		lineageTag: 32942941-21fb-4ebf-81cb-7c75c0008c83
+		summarizeBy: none
+		sourceColumn: ticket_id
+
+	column cargador_id
+		dataType: string
+		lineageTag: 959fe719-e9ab-4610-85f2-347f285aad5c
+		summarizeBy: none
+		sourceColumn: cargador_id
+
+	column estacion_id
+		dataType: string
+		lineageTag: c1db4677-3643-4501-a5e3-e7262267fb54
+		summarizeBy: none
+		sourceColumn: estacion_id
+
+	column tipo_falla
+		dataType: string
+		lineageTag: c0eace9d-ba6d-46e9-9d60-dd9c1d810f6a
+		summarizeBy: none
+		sourceColumn: tipo_falla
+
+	column codigo_error
+		dataType: string
+		lineageTag: 56c94a6a-fa6c-4003-8b58-d74d5ce7fd8d
+		summarizeBy: none
+		sourceColumn: codigo_error
+
+	column fecha_apertura
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 7db7b9ce-4430-4a06-b86b-5aeb78a59209
+		summarizeBy: none
+		sourceColumn: fecha_apertura
+
+	column fecha_cierre
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 5f09c357-a856-49ce-a709-3102e2e36ed2
+		summarizeBy: none
+		sourceColumn: fecha_cierre
+
+	column horas_fuera_servicio
+		dataType: double
+		lineageTag: b03873dd-0466-454d-949c-64cd56bdc9aa
+		summarizeBy: sum
+		sourceColumn: horas_fuera_servicio
+
+	column costo_reparacion_crc
+		dataType: int64
+		lineageTag: 692edec1-c349-440f-8fab-c36c77842d6e
+		summarizeBy: sum
+		sourceColumn: costo_reparacion_crc
+
+	column estado
+		dataType: string
+		lineageTag: 7a902b84-b863-4dc4-8ffc-d09e7a1de811
+		summarizeBy: none
+		sourceColumn: estado
+
+	column fecha
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 2d1872ec-6e1a-4f68-97b5-7e45ac271615
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition tickets_mantenimiento = m
+		mode: import
+		source =
+				let
+				    Origen = Parquet.Document(File.Contents(RutaDatos & "tickets_mantenimiento.parquet")),
+				    Tipos = Table.TransformColumnTypes(Origen, {{"ticket_id", type text}, {"cargador_id", type text}, {"estacion_id", type text}, {"tipo_falla", type text}, {"codigo_error", type text}, {"fecha_apertura", type datetime}, {"fecha_cierre", type datetime}, {"horas_fuera_servicio", type number}, {"costo_reparacion_crc", Int64.Type}, {"estado", type text}}),
+				    AgregaFecha = Table.AddColumn(Tipos, "fecha", each DateTime.Date([fecha_apertura]), type date)
+				in
+				    AgregaFecha
+

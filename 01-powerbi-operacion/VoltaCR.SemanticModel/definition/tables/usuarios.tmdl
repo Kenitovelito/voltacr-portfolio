@@ -1,0 +1,49 @@
+table usuarios
+	lineageTag: d94fbd05-1395-4aac-89ba-925917b7b7ef
+
+	column usuario_id
+		dataType: string
+		lineageTag: f5477fa7-d3a3-4d9e-bc95-f2ff44d23db5
+		summarizeBy: none
+		sourceColumn: usuario_id
+
+	column fecha_registro
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 684f4a7d-50fc-43d7-b80f-67fe28c02605
+		summarizeBy: none
+		sourceColumn: fecha_registro
+
+	column canton_residencia
+		dataType: string
+		lineageTag: 082edaac-a995-411b-9857-4cb7ee1a659a
+		summarizeBy: none
+		sourceColumn: canton_residencia
+
+	column canal_adquisicion
+		dataType: string
+		lineageTag: f74b9213-c216-4aaf-bbcc-e24b2d4a8bea
+		summarizeBy: none
+		sourceColumn: canal_adquisicion
+
+	column modelo_auto
+		dataType: string
+		lineageTag: 4eaf80ab-d330-4ced-898f-dc6d4c82f71b
+		summarizeBy: none
+		sourceColumn: modelo_auto
+
+	column sistema_operativo
+		dataType: string
+		lineageTag: 0474981e-f682-4564-b256-bd80f1360bbb
+		summarizeBy: none
+		sourceColumn: sistema_operativo
+
+	partition usuarios = m
+		mode: import
+		source =
+				let
+				    Origen = Parquet.Document(File.Contents(RutaDatos & "usuarios.parquet")),
+				    Tipos = Table.TransformColumnTypes(Origen, {{"usuario_id", type text}, {"fecha_registro", type datetime}, {"canton_residencia", type text}, {"canal_adquisicion", type text}, {"modelo_auto", type text}, {"sistema_operativo", type text}})
+				in
+				    Tipos
+

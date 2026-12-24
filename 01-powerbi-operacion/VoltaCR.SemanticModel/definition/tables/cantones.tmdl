@@ -1,0 +1,68 @@
+table cantones
+	lineageTag: 56af4548-fb0e-4f9c-84a8-56464fb5569e
+
+	column canton_id
+		dataType: string
+		lineageTag: a6481ff5-ee51-4d2b-9f23-187aaf827455
+		summarizeBy: none
+		sourceColumn: canton_id
+
+	column canton
+		dataType: string
+		lineageTag: d2651924-c96e-445b-bbd0-e2f408305257
+		summarizeBy: none
+		sourceColumn: canton
+
+	column provincia
+		dataType: string
+		lineageTag: b48dfd4d-8ac3-4b0e-a677-beff54ce7e48
+		summarizeBy: none
+		sourceColumn: provincia
+
+	column zona
+		dataType: string
+		lineageTag: e3cb9ae5-198b-4276-a1b7-abe19cc31a80
+		summarizeBy: none
+		sourceColumn: zona
+
+	column lat
+		dataType: double
+		lineageTag: 388a6561-c90f-4ebd-9927-2c1e30ae822b
+		dataCategory: Latitude
+		summarizeBy: none
+		sourceColumn: lat
+
+	column lon
+		dataType: double
+		lineageTag: 816cd59f-1eac-41df-934e-dff00b615ae4
+		dataCategory: Longitude
+		summarizeBy: none
+		sourceColumn: lon
+
+	column poblacion_aprox
+		dataType: int64
+		lineageTag: a37bf4eb-8d9a-4668-9215-14ac9a233e84
+		summarizeBy: sum
+		sourceColumn: poblacion_aprox
+
+	column indice_afluencia
+		dataType: double
+		lineageTag: 4117a203-7e09-4860-a6e4-31b21ef5c962
+		summarizeBy: none
+		sourceColumn: indice_afluencia
+
+	column es_gam
+		dataType: boolean
+		lineageTag: 677395a8-678c-4311-b0b0-0e9c555031d1
+		summarizeBy: none
+		sourceColumn: es_gam
+
+	partition cantones = m
+		mode: import
+		source =
+				let
+				    Origen = Parquet.Document(File.Contents(RutaDatos & "cantones.parquet")),
+				    Tipos = Table.TransformColumnTypes(Origen, {{"canton_id", type text}, {"canton", type text}, {"provincia", type text}, {"zona", type text}, {"lat", type number}, {"lon", type number}, {"poblacion_aprox", Int64.Type}, {"indice_afluencia", type number}, {"es_gam", type logical}})
+				in
+				    Tipos
+

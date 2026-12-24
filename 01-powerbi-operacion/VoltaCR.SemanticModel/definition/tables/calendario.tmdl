@@ -1,0 +1,60 @@
+table calendario
+	lineageTag: 068cbea1-b116-465c-b2fe-e6d0b8351821
+	dataCategory: Time
+
+	column fecha
+		dataType: dateTime
+		isUnique
+		isKey
+		formatString: Short Date
+		lineageTag: 58cfd2bc-e426-4b69-be37-09501cb9cb1c
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column anio
+		dataType: int64
+		lineageTag: 88721443-8014-45cf-82d5-03a36287db1e
+		summarizeBy: none
+		sourceColumn: anio
+
+	column mes
+		dataType: int64
+		lineageTag: a15dce65-d424-4e30-b7c8-82f87a3f27ff
+		summarizeBy: none
+		sourceColumn: mes
+
+	column dia_semana
+		dataType: int64
+		lineageTag: cdd7762b-4c04-4974-865a-4e38b779c53a
+		summarizeBy: none
+		sourceColumn: dia_semana
+
+	column es_feriado
+		dataType: boolean
+		lineageTag: 9258f698-6025-4fd6-b8c8-fd4fac7c184c
+		summarizeBy: none
+		sourceColumn: es_feriado
+
+	column periodo_especial
+		dataType: string
+		lineageTag: 546fd115-e42e-4cfe-a28f-663b1e94bda2
+		summarizeBy: none
+		sourceColumn: periodo_especial
+
+	column temporada_turistica
+		dataType: string
+		lineageTag: b6a7b459-7c4f-48de-aea3-f9737d5c729a
+		summarizeBy: none
+		sourceColumn: temporada_turistica
+
+	partition calendario = m
+		mode: import
+		source =
+				let
+				    Origen = Parquet.Document(File.Contents(RutaDatos & "calendario.parquet")),
+				    Tipos = Table.TransformColumnTypes(Origen, {{"fecha", type date}, {"anio", Int64.Type}, {"mes", Int64.Type}, {"dia_semana", Int64.Type}, {"es_feriado", type logical}, {"periodo_especial", type text}, {"temporada_turistica", type text}})
+				in
+				    Tipos
+

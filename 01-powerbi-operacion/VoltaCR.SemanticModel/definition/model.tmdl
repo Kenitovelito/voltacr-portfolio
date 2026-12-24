@@ -1,0 +1,25 @@
+model Model
+	culture: es-MX
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["MCP-PBIModeling","DevMode"]
+
+ref table sesiones_carga
+ref table estaciones
+ref table cargadores
+ref table cantones
+ref table calendario
+ref table usuarios
+ref table suscripciones
+ref table tickets_mantenimiento
+ref table _Medidas
+
+ref cultureInfo es-MX
+

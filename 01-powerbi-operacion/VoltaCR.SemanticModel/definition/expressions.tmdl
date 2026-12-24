@@ -1,0 +1,4 @@
+/// Carpeta data/parquet/ del repositorio. Debe terminar en barra invertida.
+expression RutaDatos = "C:\proyectos\voltacr-portfolio\data\parquet\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 02e1cc21-cfed-4430-8d66-acc18ecacaf7
+

@@ -1,0 +1,48 @@
+table cargadores
+	lineageTag: 91e121ae-5192-4ec9-b45d-42075dd26fa6
+
+	column cargador_id
+		dataType: string
+		lineageTag: d507bb3d-c4f3-4fa0-a644-b568439ab9ae
+		summarizeBy: none
+		sourceColumn: cargador_id
+
+	column estacion_id
+		dataType: string
+		lineageTag: 8ef8c999-4327-4f69-bf9b-dcf148983901
+		summarizeBy: none
+		sourceColumn: estacion_id
+
+	column corriente
+		dataType: string
+		lineageTag: a2edf4cb-85f1-4771-8e81-499279d81537
+		summarizeBy: none
+		sourceColumn: corriente
+
+	column conector
+		dataType: string
+		lineageTag: b5382b91-4252-41f4-b4bc-1a6ff7739991
+		summarizeBy: none
+		sourceColumn: conector
+
+	column potencia_kw
+		dataType: double
+		lineageTag: 3fa5687f-cd68-4758-a510-c64cb6e4df9e
+		summarizeBy: none
+		sourceColumn: potencia_kw
+
+	column fabricante
+		dataType: string
+		lineageTag: f229d165-d002-41e7-bc16-9137434b5640
+		summarizeBy: none
+		sourceColumn: fabricante
+
+	partition cargadores = m
+		mode: import
+		source =
+				let
+				    Origen = Parquet.Document(File.Contents(RutaDatos & "cargadores.parquet")),
+				    Tipos = Table.TransformColumnTypes(Origen, {{"cargador_id", type text}, {"estacion_id", type text}, {"corriente", type text}, {"conector", type text}, {"potencia_kw", type number}, {"fabricante", type text}})
+				in
+				    Tipos
+
