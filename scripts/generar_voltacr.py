@@ -647,4 +647,6 @@ for name, df in tablas.items():
     df.to_parquet(OUT / "parquet" / f"{name}.parquet", index=False)
     print(f"{name:24s} {len(df):>9,} filas")
 # tabla interna con la verdad del marketing (para validar el QA)
-mkt[["fecha", "plataforma", "campana", "registros_reales"]].to_csv(Path(__file__).resolve().parents[1] / "privado" / "clave_registros_reales_marketing.csv", index=False)
+PRIVADO = OUT.parent / "privado"
+PRIVADO.mkdir(parents=True, exist_ok=True)
+mkt[["fecha", "plataforma", "campana", "registros_reales"]].to_csv(PRIVADO / "clave_registros_reales_marketing.csv", index=False)
