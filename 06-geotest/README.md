@@ -1,5 +1,7 @@
 # Geo test de incrementalidad (R + GeoLift)
 
+> Dataset sintético; algunos errores y efectos se sembraron a propósito para validar los métodos de análisis.
+
 ## Problema
 _Pendiente._
 
