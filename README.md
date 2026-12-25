@@ -6,7 +6,7 @@ Casos prácticos de análisis, BI e ingeniería de datos sobre una red ficticia 
 
 | # | Pieza | Herramientas | Estado | Link |
 |---|---|---|---|---|
-| 1 | Dashboard de operación | Power BI, DAX | En curso | [ver](01-powerbi-operacion/) |
+| 1 | Dashboard de operación | Power BI, DAX | Lista | [ver](01-powerbi-operacion/) |
 | 2 | Automatización de reportes | Excel, Power Query | Próximamente | [ver](02-excel-powerquery/) |
 | 3 | Dashboard de campañas | Looker Studio | Próximamente | [ver](03-looker-campanas/) |
 | 4 | QA de datos de marketing | SQL, Python | Próximamente | [ver](04-qa-marketing/) |

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "barras_costo_franja",
   "position": {
     "x": 1434,
@@ -23,11 +23,11 @@
                       "Entity": "sesiones_carga"
                     }
                   },
-                  "Property": "franja_tarifaria"
+                  "Property": "franja_nombre"
                 }
               },
-              "queryRef": "sesiones_carga.franja_tarifaria",
-              "nativeQueryRef": "franja_tarifaria",
+              "queryRef": "sesiones_carga.franja_nombre",
+              "nativeQueryRef": "franja_nombre",
               "active": true
             }
           ]
@@ -66,8 +66,7 @@
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {

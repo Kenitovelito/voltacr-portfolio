@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "barras_tipo",
   "position": {
     "x": 1260,
@@ -23,11 +23,11 @@
                       "Entity": "estaciones"
                     }
                   },
-                  "Property": "tipo"
+                  "Property": "tipo_nombre"
                 }
               },
-              "queryRef": "estaciones.tipo",
-              "nativeQueryRef": "tipo",
+              "queryRef": "estaciones.tipo_nombre",
+              "nativeQueryRef": "tipo_nombre",
               "active": true
             }
           ]
@@ -66,8 +66,7 @@
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {

@@ -145,6 +145,10 @@ table _Medidas
 		formatString: 0.0
 		lineageTag: b2af87f0-a627-4ad8-b7c6-2fcdb09cda67
 
+	measure 'kWh por cargador' = DIVIDE ( [kWh entregados], DISTINCTCOUNT ( cargadores[cargador_id] ) )
+		formatString: #,0
+		lineageTag: 2d9b6f03-e417-4c58-a2f6-5b80c7d31e96
+
 	measure 'Costo reparaciones' = SUM ( tickets_mantenimiento[costo_reparacion_crc] )
 		formatString: "₡ "#,0
 		lineageTag: 71658331-5237-4672-b2fe-fcb6f7d120ee
@@ -152,6 +156,10 @@ table _Medidas
 	measure 'Fallas por cargador' = DIVIDE ( [Fallas], DISTINCTCOUNT ( cargadores[cargador_id] ) )
 		formatString: 0.00
 		lineageTag: 1ec6c48a-2f12-4719-9750-4e9a91597d1e
+
+	measure 'Ingresos por día' = DIVIDE ( [Ingresos], COUNTROWS ( calendario ) )
+		formatString: """₡ ""#,0,,.00"" mill."""
+		lineageTag: c41f7b96-0d5e-4b72-9a38-61e0f2d85ac3
 
 	column Columna
 		dataType: string

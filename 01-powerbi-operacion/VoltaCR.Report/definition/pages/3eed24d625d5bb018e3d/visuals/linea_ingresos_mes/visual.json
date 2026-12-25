@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "linea_ingresos_mes",
   "position": {
     "x": 32,
@@ -28,8 +28,8 @@
               },
               "queryRef": "calendario.anio",
               "nativeQueryRef": "anio",
-              "displayName": "Año",
-              "active": true
+              "active": true,
+              "displayName": "Año"
             },
             {
               "field": {
@@ -39,13 +39,13 @@
                       "Entity": "calendario"
                     }
                   },
-                  "Property": "mes"
+                  "Property": "mes_nombre"
                 }
               },
-              "queryRef": "calendario.mes",
-              "nativeQueryRef": "mes",
-              "displayName": "Mes",
-              "active": true
+              "queryRef": "calendario.mes_nombre",
+              "nativeQueryRef": "mes_nombre",
+              "active": true,
+              "displayName": "Mes"
             }
           ]
         },
@@ -91,13 +91,12 @@
                     "Entity": "calendario"
                   }
                 },
-                "Property": "mes"
+                "Property": "mes_nombre"
               }
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {

@@ -60,12 +60,26 @@ table estaciones
 
 		annotation UnderlyingDateTimeDataType = Date
 
+	column tipo_nombre
+		dataType: string
+		lineageTag: 0f6d1b2a-9c47-4e35-a1d8-7b50c2e94f11
+		summarizeBy: none
+		sourceColumn: tipo_nombre
+
+	column nombre_corto
+		dataType: string
+		lineageTag: 5a83e7c4-21fb-4906-b7de-3c9f60a1d822
+		summarizeBy: none
+		sourceColumn: nombre_corto
+
 	partition estaciones = m
 		mode: import
 		source =
 				let
 				    Origen = Parquet.Document(File.Contents(RutaDatos & "estaciones.parquet")),
-				    Tipos = Table.TransformColumnTypes(Origen, {{"estacion_id", type text}, {"nombre", type text}, {"tipo", type text}, {"canton", type text}, {"provincia", type text}, {"zona", type text}, {"lat", type number}, {"lon", type number}, {"fecha_apertura", type date}})
+				    Tipos = Table.TransformColumnTypes(Origen, {{"estacion_id", type text}, {"nombre", type text}, {"tipo", type text}, {"canton", type text}, {"provincia", type text}, {"zona", type text}, {"lat", type number}, {"lon", type number}, {"fecha_apertura", type date}}),
+				    AgregaTipoNombre = Table.AddColumn(Tipos, "tipo_nombre", each Record.FieldOrDefault([centro_comercial = "Centro comercial", corredor = "Corredor", supermercado = "Supermercado", oficinas = "Oficinas", playa = "Playa", hotel_turismo = "Hotel turístico", aeropuerto = "Aeropuerto", parqueo_publico = "Parqueo público", hotel = "Hotel"], [tipo], [tipo]), type text),
+				    AgregaNombreCorto = Table.AddColumn(AgregaTipoNombre, "nombre_corto", each Text.Replace([nombre], "VoltaCR ", ""), type text)
 				in
-				    Tipos
+				    AgregaNombreCorto
 

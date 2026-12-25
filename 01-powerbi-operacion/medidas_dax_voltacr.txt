@@ -14,6 +14,9 @@ ARPU = DIVIDE ( [Ingresos], [Usuarios activos] )                   // [₡ #,0]
 Primeras cargas =
     CALCULATE ( [Sesiones], sesiones_carga[es_primera_carga] = TRUE () )
 
+Ingresos por día = DIVIDE ( [Ingresos], COUNTROWS ( calendario ) )
+    // ["₡ "#,0,,.00" mill."] compara temporadas que no duran lo mismo
+
 // ---------- Margen ----------
 Costo energía = SUM ( sesiones_carga[costo_energia_crc] )          // [₡ #,0]
 Margen bruto = [Ingresos] - [Costo energía]                        // [₡ #,0]
@@ -40,6 +43,9 @@ Horas disponibles =
             )
     )
 Utilización % = DIVIDE ( [Horas de carga], [Horas disponibles] )   // [0.0 %]
+kWh por cargador =
+    DIVIDE ( [kWh entregados], DISTINCTCOUNT ( cargadores[cargador_id] ) )
+    // [#,0] cuenta todos los cargadores, aunque la estación abriera después
 
 // ---------- Suscripciones (la tabla no se relaciona con calendario) ----------
 Suscriptores activos =

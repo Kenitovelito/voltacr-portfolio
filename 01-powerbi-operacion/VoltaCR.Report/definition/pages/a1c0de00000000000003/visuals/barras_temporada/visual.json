@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "barras_temporada",
   "position": {
     "x": 956,
@@ -23,11 +23,11 @@
                       "Entity": "calendario"
                     }
                   },
-                  "Property": "temporada_turistica"
+                  "Property": "temporada_nombre"
                 }
               },
-              "queryRef": "calendario.temporada_turistica",
-              "nativeQueryRef": "temporada_turistica",
+              "queryRef": "calendario.temporada_nombre",
+              "nativeQueryRef": "temporada_nombre",
               "active": true
             }
           ]
@@ -42,11 +42,11 @@
                       "Entity": "_Medidas"
                     }
                   },
-                  "Property": "Ingresos"
+                  "Property": "Ingresos por día"
                 }
               },
-              "queryRef": "_Medidas.Ingresos",
-              "nativeQueryRef": "Ingresos"
+              "queryRef": "_Medidas.Ingresos por día",
+              "nativeQueryRef": "Ingresos por día"
             }
           ]
         }
@@ -61,13 +61,12 @@
                     "Entity": "_Medidas"
                   }
                 },
-                "Property": "Ingresos"
+                "Property": "Ingresos por día"
               }
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {
@@ -153,14 +152,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1000000D"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
+                  "Value": "1D"
                 }
               }
             }
@@ -223,7 +215,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Ingresos por temporada turística'"
+                  "Value": "'Ingresos por día según temporada turística'"
                 }
               }
             }
@@ -243,7 +235,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Total del periodo; las temporadas no duran lo mismo'"
+                  "Value": "'Promedio diario; las temporadas no duran lo mismo'"
                 }
               }
             }

@@ -49,12 +49,32 @@ table calendario
 		summarizeBy: none
 		sourceColumn: temporada_turistica
 
+	column dia_nombre = SWITCH ( calendario[dia_semana], 0, "Lun", 1, "Mar", 2, "Mié", 3, "Jue", 4, "Vie", 5, "Sáb", 6, "Dom" )
+		lineageTag: 7e2a4c10-58b3-4d0b-8f61-2a9d3c7be415
+		summarizeBy: none
+		sortByColumn: dia_semana
+
+	column temporada_nombre
+		dataType: string
+		lineageTag: 91c4f0de-6b28-4d7a-8e53-f2a70b1c6d33
+		summarizeBy: none
+		sourceColumn: temporada_nombre
+
+	column mes_nombre
+		dataType: string
+		lineageTag: c7e25b19-04da-4f83-96b1-8d3e5a72f044
+		summarizeBy: none
+		sourceColumn: mes_nombre
+		sortByColumn: mes
+
 	partition calendario = m
 		mode: import
 		source =
 				let
 				    Origen = Parquet.Document(File.Contents(RutaDatos & "calendario.parquet")),
-				    Tipos = Table.TransformColumnTypes(Origen, {{"fecha", type date}, {"anio", Int64.Type}, {"mes", Int64.Type}, {"dia_semana", Int64.Type}, {"es_feriado", type logical}, {"periodo_especial", type text}, {"temporada_turistica", type text}})
+				    Tipos = Table.TransformColumnTypes(Origen, {{"fecha", type date}, {"anio", Int64.Type}, {"mes", Int64.Type}, {"dia_semana", Int64.Type}, {"es_feriado", type logical}, {"periodo_especial", type text}, {"temporada_turistica", type text}}),
+				    AgregaTemporada = Table.AddColumn(Tipos, "temporada_nombre", each Record.FieldOrDefault([alta_seca = "Alta seca", verde_lluviosa = "Verde lluviosa", media = "Media"], [temporada_turistica], [temporada_turistica]), type text),
+				    AgregaMes = Table.AddColumn(AgregaTemporada, "mes_nombre", each {"Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Set", "Oct", "Nov", "Dic"}{[mes] - 1}, type text)
 				in
-				    Tipos
+				    AgregaMes
 

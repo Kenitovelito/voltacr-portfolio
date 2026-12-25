@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "tarjeta_ticket",
   "position": {
-    "x": 1484,
+    "x": 1626,
     "y": 120,
     "z": 1000,
     "height": 140,
-    "width": 404,
+    "width": 262,
     "tabOrder": 4000
   },
   "visual": {

@@ -107,13 +107,20 @@ table sesiones_carga
 		lineageTag: 3b1f0c52-7d0e-4a57-9a43-5f6f2c8e1d90
 		summarizeBy: none
 
+	column franja_nombre
+		dataType: string
+		lineageTag: e80a3d57-f196-4c2b-b04e-1a6d9c85e755
+		summarizeBy: none
+		sourceColumn: franja_nombre
+
 	partition sesiones_carga = m
 		mode: import
 		source =
 				let
 				    Origen = Parquet.Document(File.Contents(RutaDatos & "sesiones_carga.parquet")),
 				    Tipos = Table.TransformColumnTypes(Origen, {{"sesion_id", type text}, {"cargador_id", type text}, {"estacion_id", type text}, {"usuario_id", type text}, {"inicio", type datetime}, {"fin", type datetime}, {"duracion_min", type number}, {"kwh", type number}, {"precio_crc_kwh", Int64.Type}, {"plan_vigente", type text}, {"monto_crc", Int64.Type}, {"metodo_pago", type text}, {"es_primera_carga", type logical}, {"franja_tarifaria", type text}, {"costo_energia_crc", type number}}),
-				    AgregaFecha = Table.AddColumn(Tipos, "fecha", each DateTime.Date([inicio]), type date)
+				    AgregaFecha = Table.AddColumn(Tipos, "fecha", each DateTime.Date([inicio]), type date),
+				    AgregaFranja = Table.AddColumn(AgregaFecha, "franja_nombre", each Record.FieldOrDefault([valle = "Valle", punta = "Punta", nocturna = "Nocturna"], [franja_tarifaria], [franja_tarifaria]), type text)
 				in
-				    AgregaFecha
+				    AgregaFranja
 

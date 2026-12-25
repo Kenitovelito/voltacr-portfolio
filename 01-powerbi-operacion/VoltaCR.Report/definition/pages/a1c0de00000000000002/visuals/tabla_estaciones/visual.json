@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "tabla_estaciones",
   "position": {
     "x": 1056,
@@ -23,11 +23,11 @@
                       "Entity": "estaciones"
                     }
                   },
-                  "Property": "nombre"
+                  "Property": "nombre_corto"
                 }
               },
-              "queryRef": "estaciones.nombre",
-              "nativeQueryRef": "nombre",
+              "queryRef": "estaciones.nombre_corto",
+              "nativeQueryRef": "nombre_corto",
               "displayName": "Estación"
             },
             {
@@ -90,8 +90,7 @@
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {
@@ -130,7 +129,7 @@
             }
           },
           "selector": {
-            "metadata": "estaciones.nombre"
+            "metadata": "estaciones.nombre_corto"
           }
         },
         {

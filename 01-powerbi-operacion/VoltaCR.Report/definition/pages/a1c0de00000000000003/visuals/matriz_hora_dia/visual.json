@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "matriz_hora_dia",
   "position": {
     "x": 32,
@@ -13,6 +13,26 @@
     "visualType": "pivotTable",
     "query": {
       "queryState": {
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "calendario"
+                    }
+                  },
+                  "Property": "dia_nombre"
+                }
+              },
+              "queryRef": "calendario.dia_nombre",
+              "nativeQueryRef": "dia_nombre",
+              "active": true,
+              "displayName": "Día"
+            }
+          ]
+        },
         "Rows": {
           "projections": [
             {
@@ -28,26 +48,6 @@
               },
               "queryRef": "sesiones_carga.Hora",
               "nativeQueryRef": "Hora",
-              "active": true
-            }
-          ]
-        },
-        "Columns": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "calendario"
-                    }
-                  },
-                  "Property": "dia_semana"
-                }
-              },
-              "queryRef": "calendario.dia_semana",
-              "nativeQueryRef": "dia_semana",
-              "displayName": "Día",
               "active": true
             }
           ]
@@ -86,8 +86,7 @@
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {
@@ -322,14 +321,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Día: 0 = lunes, 1 = martes … 6 = domingo'"
+                  "Value": "false"
                 }
               }
             }

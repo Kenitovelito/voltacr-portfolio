@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "mapa_estaciones",
   "position": {
     "x": 32,
@@ -23,36 +23,30 @@
                       "Entity": "estaciones"
                     }
                   },
-                  "Property": "nombre"
+                  "Property": "nombre_corto"
                 }
               },
-              "queryRef": "estaciones.nombre",
-              "nativeQueryRef": "nombre",
+              "queryRef": "estaciones.nombre_corto",
+              "nativeQueryRef": "nombre_corto",
               "active": true
             }
           ]
         },
-        "Y": {
+        "Size": {
           "projections": [
             {
               "field": {
-                "Aggregation": {
+                "Measure": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "estaciones"
-                        }
-                      },
-                      "Property": "lat"
+                    "SourceRef": {
+                      "Entity": "_Medidas"
                     }
                   },
-                  "Function": 1
+                  "Property": "Ingresos"
                 }
               },
-              "queryRef": "Avg(estaciones.lat)",
-              "nativeQueryRef": "Latitud",
-              "displayName": "Latitud"
+              "queryRef": "_Medidas.Ingresos",
+              "nativeQueryRef": "Ingresos"
             }
           ]
         },
@@ -80,21 +74,27 @@
             }
           ]
         },
-        "Size": {
+        "Y": {
           "projections": [
             {
               "field": {
-                "Measure": {
+                "Aggregation": {
                   "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Medidas"
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "estaciones"
+                        }
+                      },
+                      "Property": "lat"
                     }
                   },
-                  "Property": "Ingresos"
+                  "Function": 1
                 }
               },
-              "queryRef": "_Medidas.Ingresos",
-              "nativeQueryRef": "Ingresos"
+              "queryRef": "Avg(estaciones.lat)",
+              "nativeQueryRef": "Latitud",
+              "displayName": "Latitud"
             }
           ]
         }
@@ -107,7 +107,7 @@
             "bubbleSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "-12D"
                 }
               }
             }
@@ -136,6 +136,13 @@
                       "Value": "'#1DB954'"
                     }
                   }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "40D"
                 }
               }
             }
@@ -212,5 +219,75 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "5946a3088b007ec33668",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "estaciones"
+              }
+            },
+            "Property": "nombre_corto"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "8100fb9506d0b7b2160e",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "estaciones"
+                  }
+                },
+                "Property": "lat"
+              }
+            },
+            "Function": 1
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "70070fae25e6d133700b",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "estaciones"
+                  }
+                },
+                "Property": "lon"
+              }
+            },
+            "Function": 1
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "384d2ab4bc544931a510",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Ingresos"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }
